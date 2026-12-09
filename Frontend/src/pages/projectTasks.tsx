@@ -89,7 +89,7 @@ const ProjectTasks = () => {
             )}
 
             <button
-                onClick={() => navigate(-1)}
+                onClick={() => navigate('/')}
                 className="mb-6 text-sm text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-100 transition-colors"
             >
                 ← Back
