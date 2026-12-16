@@ -132,7 +132,7 @@ const ProjectTasks = () => {
                     + New Task
                 </button>
             </div>
-            <h3>Project name: {tasks[0]?.project_name}</h3>                           
+            <h3>{tasks[0]?.project_name}</h3>                           
 
             {tasks.length === 0 ? (
                 <div className="text-center py-20 text-stone-400">
@@ -141,13 +141,13 @@ const ProjectTasks = () => {
                 </div>
             ) : (
                 <div className="flex flex-col gap-3">
-                    {tasks.map((task: Task) => (
+                    {tasks.map((task: Task) => (                        
                         <div
                             key={task.id}
                             className="bg-stone-50 dark:bg-[#1f2028] border border-stone-200 dark:border-[#2e303a] rounded-xl px-5 py-4 flex items-start justify-between gap-4"
                         >
-                            <div className="flex flex-col gap-1">
-                                <h3 className="text-stone-800 dark:text-stone-100 font-semibold text-sm">{task.title}</h3>
+                                <div className="flex flex-col gap-1">
+                                <h3 className={`font-semibold text-sm ${task.status === "done"?'text-stone-500 line-through' : 'text-stone-800 dark:text-stone-100'}`}>{task.title}</h3>
                                 {task.description && <p className="text-stone-500 dark:text-stone-400 text-xs">{task.description}</p>}
                                 <div className="flex gap-3 mt-1">
                                     <span className="text-xs text-stone-400 dark:text-stone-500">{statusLabel[task.status] ?? task.status}</span>
