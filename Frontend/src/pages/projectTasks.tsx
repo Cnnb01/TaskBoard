@@ -38,7 +38,12 @@ const ProjectTasks = () => {
             if (priority !== "all") defaultUrl += `&priority=${priority}`
 
             const res = await api.get(url ?? defaultUrl)
-            setTasks(res.data.results)
+            const sortedTasks= res.data.results.sort((a:Task, b:Task)=>{
+                if(a.status === "done" && b.status !== "done") return 1
+                if(a.status !== "done" && b.status === "done") return -1
+                return 0
+            })
+            setTasks(sortedTasks)
             setNextUrl(res.data.next)
             setPrevUrl(res.data.previous)
         } catch (error) {
