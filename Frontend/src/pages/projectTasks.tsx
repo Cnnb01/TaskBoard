@@ -27,6 +27,8 @@ const ProjectTasks = () => {
     const [priority, setPriority] = useState<string>('all')
     const [nextUrl, setNextUrl] = useState<string | null>(null)
     const [prevUrl, setPrevUrl] = useState<string | null>(null)
+    const [pageCount, setPageCount] = useState<number>(1)
+    const [totalPages, setTotalPages] = useState<number>(0)
 
     const fetchTasks = async(url?: string) => {
         setIsLoading(true)
@@ -46,6 +48,7 @@ const ProjectTasks = () => {
             setTasks(sortedTasks)
             setNextUrl(res.data.next)
             setPrevUrl(res.data.previous)
+            setTotalPages(Math.ceil(res.data.count / 5))
         } catch (error) {
             const err = error as AxiosError
             setErrors(`An error of ${err.message} occurred. Please try again.`)
@@ -180,19 +183,27 @@ const ProjectTasks = () => {
 
             <div className="flex justify-center gap-3 mt-10">
                 <button
-                    onClick={() => prevUrl && fetchTasks(prevUrl)}
+                    onClick={() => {
+                        prevUrl && fetchTasks(prevUrl)
+                        setPageCount((prevCount) => prevCount - 1)
+
+                    }}
                     disabled={!prevUrl}
                     className="text-sm px-4 py-2 rounded-lg border border-stone-200 dark:border-[#2e303a] text-stone-500 dark:text-stone-400 hover:bg-stone-50 dark:hover:bg-[#1f2028] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                 >
                     ← Previous
                 </button>
                 <button
-                    onClick={() => nextUrl && fetchTasks(nextUrl)}
+                    onClick={() => {
+                        nextUrl && fetchTasks(nextUrl)
+                        setPageCount((prevCount) => prevCount + 1)
+                    }}
                     disabled={!nextUrl}
                     className="text-sm px-4 py-2 rounded-lg border border-stone-200 dark:border-[#2e303a] text-stone-500 dark:text-stone-400 hover:bg-stone-50 dark:hover:bg-[#1f2028] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                 >
                     Next →
                 </button>
+                <p className="text-sm text-stone-500 dark:text-stone-400">Page: {pageCount}/{totalPages}</p>
             </div>
         </div>
     )
