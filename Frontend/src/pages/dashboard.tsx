@@ -11,6 +11,8 @@ const Dashboard = () => {
     const [projects, setProjects] = useState<Project[]>([])
     const [nextUrl, setNextUrl] = useState<string | null>(null)
     const [prevUrl, setPrevUrl] = useState<string | null>(null)
+    const [pageCount, setPageCount] = useState<number>(1)
+    const [totalPages, setTotalPages] = useState<number>(0)
 
     const fetchprojects = async(url = `/projects/`) => {
         setIsLoading(true)
@@ -20,6 +22,7 @@ const Dashboard = () => {
             setProjects(res.data.results)
             setNextUrl(res.data.next)
             setPrevUrl(res.data.previous)
+            setTotalPages(Math.ceil(res.data.count / 5))
         } catch (error) {
             const err = error as AxiosError
             setErrors(`An error of ${err.message} occurred. Please try again.`)
@@ -117,19 +120,26 @@ const Dashboard = () => {
 
             <div className="flex justify-center gap-3 mt-10">
                 <button
-                    onClick={() => prevUrl && fetchprojects(prevUrl)}
+                    onClick={() => { 
+                        prevUrl && fetchprojects(prevUrl); 
+                        setPageCount(p => p - 1) 
+                    }}
                     disabled={!prevUrl}
                     className="text-sm px-4 py-2 rounded-lg border border-stone-200 text-stone-500 hover:bg-stone-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                 >
                     ← Previous
                 </button>
                 <button
-                    onClick={() => nextUrl && fetchprojects(nextUrl)}
+                    onClick={() => { 
+                        nextUrl && fetchprojects(nextUrl) 
+                        setPageCount((prevCount) => prevCount + 1)
+                    }}
                     disabled={!nextUrl}
                     className="text-sm px-4 py-2 rounded-lg border border-stone-200 text-stone-500 hover:bg-stone-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                 >
                     Next →
                 </button>
+                <p className="text-sm text-stone-500 dark:text-stone-400">Page: {pageCount}/{totalPages}</p>
             </div>
         </div>
     )
